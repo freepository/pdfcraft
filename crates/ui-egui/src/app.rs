@@ -946,9 +946,10 @@ impl PdfCraftApp {
         // separately so that the next frame also uses the new language's font order.
         let lang = i18n::Lang::from_pref(&self.language);
         i18n::set_current(lang);
-        if self.ui_font_language != Some(lang.code()) {
+        if self.ui_font_language != Some(lang.code()) || self.ui_font != self.last_ui_font {
             crate::fonts::ui_fonts(lang, self.ui_font).install(&ctx);
             self.ui_font_language = Some(lang.code());
+            self.last_ui_font = self.ui_font;
         }
         // Another tool lets go of a click whose picture is still being found.
         if self.quick_tool != QuickTool::Select {
