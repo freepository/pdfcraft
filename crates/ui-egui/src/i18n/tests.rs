@@ -544,7 +544,7 @@ fn hebrew_labels_have_glyphs() {
     }
     let he = Lang::from_code("he").expect("he registered");
     let labels: String = he.catalog_texts().flat_map(|text| text.chars()).chain(he.name().chars()).filter(|c| !c.is_control()).collect();
-    let stack = crate::fonts::ui_fonts(he).stack();
+    let stack = crate::fonts::ui_fonts(he, craft::theme::InterfaceFont::Suite).stack();
     use craft::ui::fonts::{FontRef, Sample, missing_glyphs};
     let sample = Sample::new("he", "Hebrew interface catalog", &labels);
     for (name, family) in [
